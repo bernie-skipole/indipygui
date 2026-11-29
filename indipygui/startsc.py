@@ -272,3 +272,6 @@ class BlobPane:
         self.bloblabel.configure(text="Received BLOBs enabled")
 
 
+#class tkinter.filedialog.askdirectory(mustexist=True, **options)
+
+

@@ -1,5 +1,5 @@
 
-import functools
+import functools, pathlib
 
 from datetime import datetime, timezone
 
@@ -535,8 +535,7 @@ class BLOBPane(VectorParentPane):
     def __init__(self, ipygui, gtab, vector, row):
         super().__init__(ipygui, gtab, vector, row)
         permission = vector.perm
-
-
+        self._initialdir = None
 
         self.members = {}
         memberrow = 0
@@ -644,15 +643,25 @@ class BLOBPane(VectorParentPane):
 
 
     def _browse(self, membername):
-        filepath = customtkinter.filedialog.askopenfilename(parent=self.ipygui.devicewindows[self.vector.devicename].devicewin,
-                                                            title="Choose a file")
-        if filepath:
-            # set the filepath into the input field
-            if self.vector.perm == "wo":
-                self.members[membername][1].set(filepath)
-            elif self.vector.perm == "rw":
-                self.members[membername][2].set(filepath)
+        "Get a filename"
+        if self._initialdir is None:
+            filepath = customtkinter.filedialog.askopenfilename(parent=self.ipygui.devicewindows[self.vector.devicename].devicewin,
+                                                                title="Choose a file")
+        else:
+            filepath = customtkinter.filedialog.askopenfilename(parent=self.ipygui.devicewindows[self.vector.devicename].devicewin,
+                                                                initialdir = str(self._initialdir),
+                                                                title="Choose a file")
 
+        fp = pathlib.Path(filepath).expanduser().resolve()
+        if not fp.is_file():
+            return
+        self._initialdir = fp.parent
+
+        # set the filepath into the input field
+        if self.vector.perm == "wo":
+            self.members[membername][1].set(str(fp))
+        elif self.vector.perm == "rw":
+            self.members[membername][2].set(str(fp))
 
 
     def set_vector(self, vector):
