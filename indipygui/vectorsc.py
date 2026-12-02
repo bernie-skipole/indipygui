@@ -651,6 +651,8 @@ class BLOBPane(VectorParentPane):
             filepath = customtkinter.filedialog.askopenfilename(parent=self.ipygui.devicewindows[self.vector.devicename].devicewin,
                                                                 initialdir = str(self._initialdir),
                                                                 title="Choose a file")
+        if not isinstance(filepath, str):
+            return
 
         fp = pathlib.Path(filepath).expanduser().resolve()
         if not fp.is_file():

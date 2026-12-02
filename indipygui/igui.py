@@ -158,11 +158,16 @@ class IPyGui():
         elif event.eventtype == "Define" or event.eventtype == "DefineBLOB":
             # Define, get the devicename
             self.sc.add_device(event.devicename)
+            if event.devicename in self.devicewindows and self.devicewindows[event.devicename].devicewin.winfo_exists():
+                dsc = self.devicewindows[event.devicename]
+                # so dsc is the displayed device screen object, update it with the new vector
+                dsc.add_vector(event.vectorname)
+    
 
         elif event.eventtype == "Set" or event.eventtype == "SetBLOB":
             if event.devicename in self.devicewindows and self.devicewindows[event.devicename].devicewin.winfo_exists():
                 dsc = self.devicewindows[event.devicename]
-                # so dsc is the displayed device screen object, update it with the new vector
+                # so dsc is the displayed device screen object, update it with the new vector values
                 dsc.set_vector(event.vectorname)
 
 
@@ -178,11 +183,14 @@ class IPyGui():
                         if dsc.devicewin.winfo_exists():
                             dsc.devicewin.destroy()
                             del self.devicewindows[devicename]
-
-
-
-
-
+                elif devicename in self.devicewindows:
+                    # so device still exists, it must have vectors still enabled
+                    dsc = self.devicewindows[devicename]
+                    if dsc.devicewin.winfo_exists():
+                        # and it has a window open
+                        # dsc is the displayed device screen object, update it with this event
+                        dsc.del_event(event)
+                    
         # and read again after 100ms
         self.app.after(100, self.readrxque)
 

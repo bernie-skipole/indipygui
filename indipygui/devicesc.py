@@ -14,6 +14,8 @@ def localtimestring(t):
     return f"{localtime.strftime('%H:%M:%S')}.{ms:0>2d}"
 
 
+
+
 class DeviceScreen:
 
     def __init__(self, ipygui, devicename):
@@ -38,7 +40,7 @@ class DeviceScreen:
         # Set a tabview into self.main_frame
         self.grouptabview = customtkinter.CTkTabview(self.main_frame, anchor="nw")
         self.grouptabview.grid(row=0, column=0, padx=4, sticky="nswe")
-        groupset = set(vector.group for vector in self.ipygui.snapshot[devicename].values())
+        groupset = set(vector.group for vector in self.ipygui.snapshot[devicename].values() if vector.enable)
         groups = list(groupset)
         groups.sort()
         self.grouptabs = {}   # name:tab
@@ -100,6 +102,29 @@ class DeviceScreen:
         # get the vector pane and call its set_vector method
         vectorpane = self.vectorframes[vectorname]
         vectorpane.set_vector(vector)
+
+
+    def del_event(self, event):
+        "A delete event has been received, vector deleted"
+        vector = self.ipygui.snapshot[event.devicename][event.vectorname]
+        if event.vectorname not in self.vectorframes:
+            return
+        # delete the vector frame
+        self.vectorframes[event.vectorname].vector_frame.destroy()
+        del self.vectorframes[event.vectorname]        
+        group = vector.group
+        # check if any vectors are left in this group
+        vectorsleft = False
+        for vctr in self.ipygui.snapshot[self.devicename].values():
+            if vctr.group == group and vctr.enable:
+                vectorsleft = True
+        if not vectorsleft:
+            # delete this group
+            self.grouptabview.delete(group)
+            del self.grouptabs[group]
+       
+                
+ 
 
 
 class DeviceMessagePane:

@@ -240,17 +240,32 @@ class BlobPane:
         self.toplabel.grid(row=0, column=0, padx=20, sticky="we")
 
         self.blobfolder = customtkinter.CTkEntry(self.blob_frame, corner_radius=0, placeholder_text="Set BLOB folder here")
-        self.blobfolder.grid(row=1, column=0, padx=20, pady=20, sticky="we")
+        self.blobfolder.grid(row=1, column=0, padx=(20,10), pady=20, sticky="we")
+
+        self.browsebutton = customtkinter.CTkButton(self.blob_frame, text="Browse", command=self._browse)
+        self.browsebutton.grid(row=1, column=1, padx=(10,20), pady=20)
 
         self.bloblabel = customtkinter.CTkLabel(self.blob_frame, text="Received BLOBs disabled", anchor="w")
-        self.bloblabel.grid(row=2, column=0, padx=20, sticky="we")
+        self.bloblabel.grid(row=2, column=0, columnspan=2, padx=20, sticky="we")
 
-        self.button = customtkinter.CTkButton(self.blob_frame, text="Set Folder", command=self.setblobfolder)
+        self.button = customtkinter.CTkButton(self.blob_frame, text="Set Folder", command=self._setblobfolder)
         self.button.grid(row=3, column=0, padx=20, pady=(20,30))
 
 
-    def setblobfolder(self):
-        value = self.blobfolder.get()
+    def _browse(self):
+        "Get a filename"
+        dirpath = customtkinter.filedialog.askdirectory(mustexist=True, parent=self.app, title="Choose a directory")
+        if not isinstance(dirpath, str):
+            return
+        dp = pathlib.Path(dirpath).expanduser().resolve()
+        if not dp.is_dir():
+            return
+        self.blobfolder.set(str(dp))
+
+
+
+    def _setblobfolder(self):
+        value = self.blobfolder.get().strip()
         if not value:
             self.ipygui.blobfolder = None
             self.blobfolder.delete(0, "end")
@@ -269,9 +284,7 @@ class BlobPane:
         self.ipygui.blobfolder = blobfolder
         self.blobfolder.delete(0, "end")
         self.blobfolder.insert(0, blobfolder)
-        self.bloblabel.configure(text="Received BLOBs enabled")
+        self.bloblabel.configure(text=f"Received BLOBs enabled, set in {blobfolder}")
 
-
-#class tkinter.filedialog.askdirectory(mustexist=True, **options)
 
 
