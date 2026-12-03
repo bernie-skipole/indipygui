@@ -133,6 +133,15 @@ class IPyGui():
             self.devicewindows[devicename].devicewin.focus()  # if window exists focus it
 
 
+    def _on_close_devicesc(self, devicename):
+        "Called by a user closing a device screen"
+        if devicename not in self.devicewindows:
+            return
+        if self.devicewindows[devicename].devicewin.winfo_exists():
+            self.devicewindows[devicename].devicewin.destroy()
+        del self.devicewindows[devicename]
+
+
     def readrxque(self):
         "Read rxque"
         try:
@@ -176,6 +185,7 @@ class IPyGui():
             if devicename in self.snapshot:
                 device = self.snapshot[devicename]
                 if not device.enable:
+                    # no vectors exist
                     self.sc.remove_device(devicename)
                     # and shutdown device window if openned
                     if devicename in self.devicewindows:
@@ -189,7 +199,7 @@ class IPyGui():
                     if dsc.devicewin.winfo_exists():
                         # and it has a window open
                         # dsc is the displayed device screen object, update it with this event
-                        dsc.del_event(event)
+                        dsc.del_vector(event.vectorname)
                     
         # and read again after 100ms
         self.app.after(100, self.readrxque)

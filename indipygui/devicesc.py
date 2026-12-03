@@ -1,5 +1,5 @@
 
-import collections
+import collections, functools
 
 import customtkinter
 
@@ -23,6 +23,9 @@ class DeviceScreen:
         self.ipygui = ipygui
         self.devicename = devicename
         self.devicewin = customtkinter.CTkToplevel(ipygui.app)
+        # call made when user closes a devicewin
+        closecommand = functools.partial(self.ipygui._on_close_devicesc, devicename)
+        self.devicewin.protocol("WM_DELETE_WINDOW", closecommand)
         self.devicewin.geometry("1000x800")
         self.devicewin.title("Device : " + devicename)
         self.devicewin.grid_columnconfigure(0, weight=1)
@@ -104,14 +107,16 @@ class DeviceScreen:
         vectorpane.set_vector(vector)
 
 
-    def del_event(self, event):
+    def del_vector(self, vectorname):
         "A delete event has been received, vector deleted"
-        vector = self.ipygui.snapshot[event.devicename][event.vectorname]
-        if event.vectorname not in self.vectorframes:
+        if vectorname not in self.ipygui.snapshot[self.devicename]:
+            return
+        vector = self.ipygui.snapshot[self.devicename][vectorname]
+        if vectorname not in self.vectorframes:
             return
         # delete the vector frame
-        self.vectorframes[event.vectorname].vector_frame.destroy()
-        del self.vectorframes[event.vectorname]        
+        self.vectorframes[vectorname].vector_frame.destroy()
+        del self.vectorframes[vectorname]        
         group = vector.group
         # check if any vectors are left in this group
         vectorsleft = False
