@@ -73,9 +73,13 @@ class DeviceScreen:
         # get the vector
         vector = self.ipygui.snapshot[self.devicename][vectorname]
         if vector.group not in self.grouptabs:
-            gtab = self.grouptabview.add(vector.group)
-            gtab.grid_columnconfigure(0, weight=1)
-            self.grouptabs[vector.group] = gtab
+             groups = list(self.grouptabs.keys())
+             groups.append(vector.group)
+             groups.sort()
+             index = groups.index(vector.group)
+             gtab = self.grouptabview.insert(index, vector.group)
+             gtab.grid_columnconfigure(0, weight=1)
+             self.grouptabs[vector.group] = gtab
         else:
             gtab = self.grouptabs[vector.group]
         # make vector object which creates the frame
@@ -128,8 +132,6 @@ class DeviceScreen:
             self.grouptabview.delete(group)
             del self.grouptabs[group]
        
-                
- 
 
 
 class DeviceMessagePane:
@@ -167,10 +169,5 @@ class DeviceMessagePane:
         self.textbox.insert("0.0", "\n".join(list(self.textlist)) + "\n")
         self.textbox.configure(state="disabled")
         self.textbox.see(f"{len(self.textlist)-1}.0")
-
-
-
-
-
 
 

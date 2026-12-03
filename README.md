@@ -3,11 +3,11 @@ GUI client to connect to an INDI service
 
 **Currently being built, not yet ready for use, not yet available on PyPI.**
 
-indipygui uses the tkinter package, which some Python distributions do not include, as it is a system package it cannot be installed from PyPI. If using debian, or debian derived distributions you may need to install tkinter with:
+indipygui uses the tkinter package, which most Python distributions include, but some, such as Debian do not. As it is a system package it cannot be installed from PyPI. If using Debian, or Debian derived distributions you may need to install tkinter with:
 
 sudo apt install python3-tk
 
-Currently indipygui is not on PyPI, but can be installed from github. It may only have partial functionality.
+Currently indipygui is not on PyPI, but can be installed from github. It may only have partial functionality at the moment (December 2026).
 
 Create and activate a virtual environment, and then install with:
 
@@ -33,7 +33,17 @@ The package help is:
 
       --version    show program's version number and exit
 
+If you want to create your own startup script, importing indipygui gives two objects:
 
+indipygui.version
+
+indipygui.IPyGui(host="localhost", port=7624, blobfolder=None)
+
+If ipygui is your instance of the above class, then to run it call:
+
+ipygui.rungui()
+
+This is a blocking call, and will open the gui window.
 
 This client should work with any INDI service, however associated packages by the same author are:
 
