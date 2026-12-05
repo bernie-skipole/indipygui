@@ -1,23 +1,30 @@
 # indipygui
+
 GUI client to connect to an INDI service
 
-**Currently being built, not yet ready for use, not yet available on PyPI.**
+INDI defines a protocol for the remote control of instruments.
+
+INDI - Instrument Neutral Distributed Interface.
+
+See https://en.wikipedia.org/wiki/Instrument_Neutral_Distributed_Interface
+
+The INDI protocol defines the format of the data sent, such as light, number, text, switch or BLOB (Binary Large Object). The client is general purpose, taking the format of switches, numbers etc., from the protocol.
 
 indipygui uses the tkinter package, which most Python distributions include, but some, such as Debian do not. As it is a system package it cannot be installed from PyPI. If using Debian, or Debian derived distributions you may need to install tkinter with:
 
 sudo apt install python3-tk
 
-Currently indipygui is not on PyPI, but can be installed from github. It may only have partial functionality at the moment (December 2026).
+indipygui can be installed from Pypi:
 
-Create and activate a virtual environment, and then install with:
+https://pypi.org/project/indipygui
 
-pip install git+https://github.com/bernie-skipole/indipygui
-
-This also installs several further dependencies from pypi.
-
-Then run the program with:
+The client is typically run from a virtual environment with
 
 python -m indipygui
+
+Or if you use uv, it can be loaded and run with:
+
+uvx indipygui
 
 The package help is:
 
@@ -82,4 +89,14 @@ A terminal based INDI client, connects to an INDI serving port.
 https://github.com/bernie-skipole/indipyterm
 
 https://pypi.org/project/indipyterm/
+
+## indipyclient
+
+A Python package providing classes which operate client connectivity to a serving port. Used by indipygui and the above clients.
+
+https://github.com/bernie-skipole/indipyclient
+
+https://pypi.org/project/indipyclient
+
+https://indipyclient.readthedocs.io
 
