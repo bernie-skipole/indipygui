@@ -22,10 +22,6 @@ The client is typically run from a virtual environment with
 
 python -m indipygui
 
-Or if you use uv, it can be loaded and run with:
-
-uvx indipygui
-
 The package help is:
 
     usage: indipygui [options]
