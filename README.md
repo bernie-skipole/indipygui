@@ -36,6 +36,11 @@ The package help is:
 
       --version    show program's version number and exit
 
+A typical session would look like:
+
+![Terminal screenshot](https://github.com/bernie-skipole/indipygui/raw/main/indipygui.png)
+
+
 If you want to create your own startup script, importing indipygui gives two objects:
 
 indipygui.version
