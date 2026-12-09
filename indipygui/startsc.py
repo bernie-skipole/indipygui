@@ -16,7 +16,7 @@ class StartScreen:
 
 
     def __init__(self, ipygui):
-        """The top start screen."""
+        """Create objects which will hold frames within the top start screen."""
         self.ipygui = ipygui
         self.app = self.ipygui.app
         self.app.grid_columnconfigure(0, weight=2)
@@ -53,6 +53,7 @@ class StartScreen:
 class MessagePane:
 
     def __init__(self, ipygui):
+        "Create a frame holding messages, and the light and dark buttons"
 
         self.ipygui = ipygui
         self.app = self.ipygui.app
@@ -94,6 +95,7 @@ class MessagePane:
 class DevicePane:
 
     def __init__(self, ipygui):
+        "Create a frame holding buttons to open devices"
 
         self.ipygui = ipygui
         self.app = self.ipygui.app
@@ -104,9 +106,10 @@ class DevicePane:
         self.device_frame.grid(row=0, column=0, rowspan=2, padx=4, pady=4, sticky="nswe")
 
         self.devicelist = []  # list of devicenames
-        self.buttonlist = []
+        self.buttonlist = []  # button objects
 
     def add_device(self, devicename):
+        "On a device being learnt, add a button, maintaing alphebetical order"
         if devicename in self.devicelist:
             return
         listlength = len(self.devicelist)
@@ -145,6 +148,7 @@ class DevicePane:
 class ConnectionPane:
 
     def __init__(self, ipygui):
+        "Create a frame holding and setting connection information"
 
         self.ipygui = ipygui
         self.app = self.ipygui.app
@@ -228,6 +232,7 @@ class ConnectionPane:
 class BlobPane:
 
     def __init__(self, ipygui):
+        "Create a frame holding and setting the BLOB folder"
 
         self.ipygui = ipygui
         self.app = self.ipygui.app
@@ -261,7 +266,6 @@ class BlobPane:
         if not dp.is_dir():
             return
         self.blobfolder.set(str(dp))
-
 
 
     def _setblobfolder(self):

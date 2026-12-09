@@ -14,8 +14,6 @@ def localtimestring(t):
     return f"{localtime.strftime('%H:%M:%S')}.{ms:0>2d}"
 
 
-
-
 class DeviceScreen:
 
     def __init__(self, ipygui, devicename):
