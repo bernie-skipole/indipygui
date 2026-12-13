@@ -184,12 +184,12 @@ class ConnectionPane:
         self.hostport.configure(state="normal")
         self.hostport.delete(0, "end")
         self.hostport.insert(0, self.hostportstring)
-        self.hostport.configure(state="disabled")
+        self.hostport.configure(state="disabled", fg_color=("light grey", "grey15"), text_color=("dark grey","grey22"))
         self.currentlabel.configure(text="Current server : " + self.hostportstring)
         self.button.configure(text="Disconnect", command=self.ipygui.closeconnection)
 
     def set_disconnected(self):
-        self.hostport.configure(state="normal")
+        self.hostport.configure(state="normal", fg_color=("white","grey35"), text_color=("black","white"))
         self.button.configure(text="Connect", command=self.makenewconnection)
         self.currentlabel.configure(text="Disconnected. Input Hostname:Port and press Connect")
 
