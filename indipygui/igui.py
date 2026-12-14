@@ -11,11 +11,7 @@ from . import startsc, devicesc
 logger = logging.getLogger()
 logger.addHandler(logging.NullHandler())
 
-
-
-
-version = "0.0.2"
-
+version = "0.0.3"
 
 
 class IPyGui():
@@ -64,7 +60,6 @@ class IPyGui():
         # This is updated with the latest INDI client snapshot, provided as events are received
         # in self._rxque
         self.snapshot = None
-
 
 
     def newconnection(self):

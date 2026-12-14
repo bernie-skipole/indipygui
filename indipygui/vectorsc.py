@@ -704,6 +704,12 @@ class BLOBPane(VectorParentPane):
             self.statetime.configure(text=localtimestring(datetime.now(tz=timezone.utc)))
             self.state.configure(text='Busy', fg_color=background, text_color=color)
 
+    def set_text(self, text):
+        "Set the given text in all members, called when a BLOB folder is changed"
+        if self.vector.perm == "wo":
+            return
+        for member in self.members.values():
+            member[1].configure(text=text)
 
 
 

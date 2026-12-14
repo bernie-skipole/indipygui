@@ -129,6 +129,18 @@ class DeviceScreen:
             # delete this group
             self.grouptabview.delete(group)
             del self.grouptabs[group]
+
+
+    def update_blobfolder(self, text):
+        "Set the given text for 'write enabled' BLOB vectors'"
+        if not self.devicewin.winfo_exists():
+            return
+        # find any BLOB vectors in this device
+        for vectorpane in self.vectorframes.values():
+            if not isinstance(vectorpane).BLOBPane:
+                continue
+            # for each BLOBPane set the text
+            vectorpane.set_text(text)
        
 
 

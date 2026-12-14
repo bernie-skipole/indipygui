@@ -269,12 +269,16 @@ class BlobPane:
 
 
     def _setblobfolder(self):
+        "Called when the submit button is pressed"
         value = self.blobfolder.get().strip()
         if not value:
             self.ipygui.blobfolder = None
             self.blobfolder.delete(0, "end")
             self.blobfolder.configure(placeholder_text="Set BLOB folder here")
             self.bloblabel.configure(text="Received BLOBs disabled")
+            # update any BLOB vector screens if they are being shown
+            for devicesc in self.ipygui.devicewindows:
+                devicesc.update_blobfolder("RX data: -- BLOB Folder not set --")
             return
 
         blobfolder = pathlib.Path(value).expanduser().resolve()
@@ -283,12 +287,18 @@ class BlobPane:
             self.blobfolder.delete(0, "end")
             self.blobfolder.configure(placeholder_text="Invalid Folder! Set BLOB folder here")
             self.bloblabel.configure(text="Received BLOBs disabled")
+            # update any BLOB vector screens if they are being shown
+            for devicesc in self.ipygui.devicewindows:
+                devicesc.update_blobfolder("RX data: -- BLOB Folder not set --")
             return
 
         self.ipygui.blobfolder = blobfolder
         self.blobfolder.delete(0, "end")
         self.blobfolder.insert(0, blobfolder)
         self.bloblabel.configure(text=f"Received BLOBs enabled, set in {blobfolder}")
+        # update any BLOB vector screens if they are being shown
+        for devicesc in self.ipygui.devicewindows:
+            devicesc.update_blobfolder("RX data: -- Nothing yet received --")
 
 
 
